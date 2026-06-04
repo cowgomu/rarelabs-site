@@ -1,0 +1,543 @@
+---
+import Layout from '../layouts/Layout.astro'
+
+const navLinks = [
+  { label: 'Who We Help', href: '#who-we-help' },
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Families', href: '#families' },
+  { label: 'Partners', href: '#partners' },
+  { label: 'Knowledge', href: '#knowledge' },
+  { label: 'Contact', href: '#contact' },
+]
+
+const tickerItems = [
+  'A division of AlphaRose Therapeutics',
+  'iPSC disease modeling',
+  'CRISPR isogenic controls',
+  'Repurposed drug screening',
+  'Custom ASO and gene therapy programs',
+  'Patients and families served worldwide',
+]
+
+const whoWeHelpCards = [
+  'Patients and families living with a rare disease genetic diagnosis and no available therapy.',
+  'Patients still searching for better answers for their disease — patients who have spent years navigating traditional medicine and need support.',
+  'Physician-scientists and foundations looking for a serious lab partner.',
+  'Advocacy groups running N-of-1 and N-of-few programs for their communities.',
+]
+
+const steps = [
+  {
+    num: '01',
+    title: 'We build your disease model toolbox.',
+    body: 'From a small blood or skin sample, we create induced pluripotent stem cells (iPSCs) — a Nobel Prize-winning technology that lets us grow the exact cell type affected by the disease from the patient\'s own biology.',
+    bullets: [
+      'Brain cells. Heart cells. Liver cells. Whatever your disease needs.',
+      'We also create a CRISPR-corrected "cured" version of those cells, so we have a healthy baseline to compare against.',
+      'We generate your personal Amenability Study through our RINAE AI engine and our team of scientists to create a deep understanding of the disease, as well as a roadmap for developing potential treatments.',
+    ],
+  },
+  {
+    num: '02',
+    title: 'We run treatment discovery in parallel.',
+    body: 'With your toolbox and plan ready, we run treatment discovery in our modality agnostic lab, which may include one or more of:',
+    bullets: [
+      'A repurposed drug screen, using high-speed automation to evaluate existing therapies.',
+      'A custom ASO campaign, an RNA medicine designed and tested for your specific genetic mutation.',
+      'A gene therapy program, which can edit, replace, or supplement the defective gene.',
+    ],
+    footer: 'We run these experiments in parallel because we believe time is life.',
+  },
+  {
+    num: '03',
+    title: 'We translate the results for the people who can act on them.',
+    body: 'You get clear, plain-language updates. Your physicians stay in the loop. Collaborators, foundations, and funders get what they need to move the work forward.',
+    bullets: [
+      'We help turn the science into a story others can understand and act on.',
+    ],
+  },
+]
+
+const patientAssets = [
+  'A personal iPSC cell line, biobanked for future use.',
+  'A CRISPR-corrected isogenic control line.',
+  'Amenability Study — your in-depth roadmap of the disease and potential therapeutic strategies.',
+  'A disease-specific assay designed around how your mutation actually behaves.',
+  'A repurposed drug screen focused on existing treatment possibilities.',
+  'Preclinical proof-of-concept ASO treatment (RNA therapy, multiple chemistries available).',
+  'Gene therapy (multiple vector types available).',
+  'Other modalities (on a case-by-case basis).',
+  'Monthly progress updates in plain language.',
+  'A dedicated project manager from intake to final report.',
+]
+
+const partnerOfferings = [
+  'Patient-derived iPSC disease models for genetic indications.',
+  'Isogenic CRISPR-corrected controls for cleaner data.',
+  'Real-world data from our patient and family network.',
+  'ASO treatment programs.',
+  'Gene therapy treatment programs.',
+  'Repurposed drug screens for new formulation pathways.',
+]
+
+const footerLinks = [
+  { label: 'Who We Help', href: '#who-we-help' },
+  { label: 'Patient Program', href: '#families' },
+  { label: 'Knowledge Resource', href: '#knowledge' },
+  { label: 'hope@alpharose.com', href: 'mailto:hope@alpharose.com' },
+  { label: 'How It Works', href: '#how-it-works' },
+  { label: 'Partners', href: '#partners' },
+  { label: 'Contact', href: '#contact' },
+]
+---
+
+<Layout title="RareLabs — Precision Medicine Creation Lab for Rare Disease">
+
+  <!-- Nav -->
+  <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-1 rounded-full bg-cream/90 border border-black/6 px-3 py-2 backdrop-blur-md shadow-sm">
+    <a href="#" class="flex items-center gap-2 pl-2 pr-4">
+      <span class="text-sm font-medium text-coral tracking-wide">RareLabs</span>
+    </a>
+    {navLinks.map(link => (
+      <a href={link.href} class="rounded-full px-4 py-2 text-sm text-black/60 transition-colors hover:text-ink hover:bg-black/5">
+        {link.label}
+      </a>
+    ))}
+    <a href="#contact" class="ml-1 rounded-full bg-coral px-5 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90">
+      Start a conversation
+    </a>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center bg-ink text-white overflow-hidden">
+    <img src="/images/imgImage.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" />
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/40"></div>
+    <div class="relative z-10 mx-auto max-w-[1320px] px-6 py-40 grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/10 px-4 py-1.5 mb-8">
+          <span class="h-2 w-2 rounded-full bg-coral"></span>
+          <span class="text-xs font-medium tracking-[1.6px] uppercase text-white/70">Precision Medicine Creation Lab</span>
+        </div>
+        <h1 class="text-[64px] lg:text-[72px] font-medium tracking-[-1.6px] leading-[1.1] mb-8">
+          Your lab for personalized drug development.
+        </h1>
+        <p class="text-white/70 leading-relaxed max-w-lg mb-10">
+          RareLabs is a precision medicine creation lab for patients, families, and foundations facing a rare disease with no approved treatment. We build a living, personalized model of the disease from the patient's own cells, then use it to test different genetic technologies, and potentially thousands of existing treatment possibilities in parallel. The goal is simple: find a credible path forward as quickly as the science allows.
+        </p>
+        <div class="flex items-center gap-4 flex-wrap">
+          <a href="#contact" class="rounded-[12px] bg-coral px-8 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90">
+            START A CONVERSATION →
+          </a>
+          <a href="#how-it-works" class="rounded-[12px] border border-white/20 px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10">
+            SEE HOW IT WORKS
+          </a>
+          <a href="#knowledge" class="rounded-[12px] border border-white/20 px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10">
+            VIEW KNOWLEDGE →
+          </a>
+        </div>
+      </div>
+      <div class="hidden lg:block">
+        <div class="rounded-[24px] bg-white/5 border border-white/10 p-8 backdrop-blur-sm">
+          <p class="text-lg font-medium text-white/90 leading-relaxed mb-4">
+            "We exist to bring scientific rigor, discipline, and clarity to help patients move forward in their journey."
+          </p>
+          <p class="text-sm text-white/50">
+            We can't ensure every answer for all patients, but what we do provide is a disciplined scientific process that is transparent about what the science shows.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ticker bar -->
+  <div class="bg-cream border-y border-black/6 py-4 overflow-hidden">
+    <div class="flex animate-ticker whitespace-nowrap">
+      {[...tickerItems, ...tickerItems].map(item => (
+        <span class="flex items-center gap-4 px-6 text-sm text-black/50">
+          {item}
+          <span class="h-1.5 w-1.5 rounded-full bg-coral/60"></span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <!-- Who We Help -->
+  <section id="who-we-help" class="bg-cream py-24 lg:py-32">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-16 lg:grid-cols-2 items-start">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">Who We Help</span>
+          </div>
+          <h2 class="text-[40px] lg:text-5xl font-medium tracking-[-0.96px] leading-[1.15] mb-8">
+            When patients and families need real options for treating a disease with no current treatments they come to us.
+          </h2>
+          <p class="text-black/60 leading-relaxed">
+            If your doctor has said <em>"there's nothing approved for this,"</em> or a patient's journey has gone on for years with no good answers, you are exactly who RareLabs was built for.
+          </p>
+        </div>
+        <div class="space-y-4">
+          <div class="grid gap-4 sm:grid-cols-2">
+            {whoWeHelpCards.map(card => (
+              <div class="rounded-[16px] bg-white border border-black/6 p-6">
+                <div class="h-8 w-8 rounded-full bg-coral/10 flex items-center justify-center mb-4">
+                  <svg class="h-4 w-4 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </div>
+                <p class="text-sm text-black/70 leading-relaxed">{card}</p>
+              </div>
+            ))}
+          </div>
+          <p class="text-sm text-black/40 text-center pt-2">
+            You don't have to wait for the system to catch up. We meet you where you are and start from there.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="bg-ink text-white py-24 lg:py-32">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-16 lg:grid-cols-2 items-start mb-16">
+        <div>
+          <img src="/images/imgDnaChainAdnVisualRepresentingMillionsGenotypes2.jpg" alt="iPSC cell modeling" class="rounded-[24px] w-full object-cover aspect-[4/3]" />
+          <p class="text-sm text-white/40 mt-4">
+            You own the data. You own the IP. RareLabs builds the scientific roadmap, tools, and treatment hypotheses that make action possible.
+          </p>
+        </div>
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">How It Works</span>
+          </div>
+          <h2 class="text-[40px] lg:text-5xl font-medium tracking-[-0.96px] leading-[1.15] mb-6">
+            We create the science your disease doesn't have yet.
+          </h2>
+          <p class="text-white/70 leading-relaxed">
+            Most rare diseases have no drug, no model, and no roadmap. RareLabs builds the missing scientific roadmap, tools — and builds treatments when the science shows it's possible.
+          </p>
+        </div>
+      </div>
+
+      <div class="space-y-8">
+        {steps.map(step => (
+          <div class="rounded-[24px] bg-white/5 border border-white/10 p-8 lg:p-10">
+            <div class="flex items-center gap-4 mb-6">
+              <div class="h-10 w-10 rounded-full bg-coral/20 flex items-center justify-center">
+                <svg class="h-5 w-5 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2L12 22M2 12L22 12" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-medium tracking-[1.6px] uppercase text-coral">Step {step.num}</p>
+                <h3 class="text-xl font-medium">{step.title}</h3>
+              </div>
+            </div>
+            <div class="grid gap-8 lg:grid-cols-2">
+              <p class="text-white/70 leading-relaxed">{step.body}</p>
+              <div class="space-y-4">
+                {step.bullets.map(bullet => (
+                  <div class="flex gap-3 items-start">
+                    <div class="mt-1 h-5 w-5 rounded-full border border-coral/40 flex items-center justify-center shrink-0">
+                      <svg class="h-3 w-3 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" /></svg>
+                    </div>
+                    <p class="text-sm text-white/60 leading-relaxed">{bullet}</p>
+                  </div>
+                ))}
+                {step.footer && (
+                  <p class="text-sm text-white/50 pt-2">{step.footer}</p>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Parallel Discovery Matters -->
+  <section class="bg-cream py-24 lg:py-32">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-16 lg:grid-cols-2 items-start">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">Why Parallel Discovery Matters</span>
+          </div>
+          <h2 class="text-[40px] lg:text-5xl font-medium tracking-[-0.96px] leading-[1.15]">
+            Time is the one thing rare disease patients and families can't get back.
+          </h2>
+        </div>
+        <p class="text-black/70 leading-relaxed">
+          Traditional rare disease R&D runs in series: one experiment, one answer, then the next. For a patient whose disease is progressing, a serial process doesn't work for those facing life threatening diseases. RareLabs runs in parallel. We test repurposed drugs, ASO medicines, and gene therapy approaches against the same disease model at the same time. If something is going to work, we want to know sooner, not later.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof Points + AlphaRose Division -->
+  <section class="bg-cream pb-24 lg:pb-32">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-8 lg:grid-cols-2">
+        <div class="rounded-[24px] bg-white border border-black/6 p-10">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">Proof Points</span>
+          </div>
+          <h3 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] mb-6">
+            Eight patients. Eight programs. Real candidates on the table.
+          </h3>
+          <p class="text-black/70 leading-relaxed mb-4">
+            Across eight patient programs, RareLabs has already created or identified promising treatment candidates where no approved option existed. Some candidates came from drugs already approved by the FDA. Others were designed from scratch for a single patient's mutation.
+          </p>
+          <p class="text-black/50 text-sm leading-relaxed">
+            We search for the right answers for every case and ensure an honest scientific process run with urgency, discipline, and transparency.
+          </p>
+        </div>
+        <div class="rounded-[24px] bg-ink text-white p-10">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">AlphaRose Therapeutics</span>
+          </div>
+          <h3 class="text-[32px] font-medium tracking-[-0.64px] leading-[1.2] mb-6">
+            A division of AlphaRose Therapeutics.
+          </h3>
+          <p class="text-white/70 leading-relaxed">
+            RareLabs is a division of AlphaRose Therapeutics, a public benefit corporation, focused on developing therapeutics for ultra rare genetic conditions by utilizing its proprietary AI, drug platforms, and translational expertise.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Assets RareLabs Develops for Patients -->
+  <section id="families" class="bg-cream py-24 lg:py-32 border-t border-black/6">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="flex items-center gap-3 mb-4">
+        <span class="w-8 h-px bg-coral"></span>
+        <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">Assets RareLabs Develops for Patients</span>
+      </div>
+      <h2 class="text-[40px] lg:text-5xl font-medium tracking-[-0.96px] leading-[1.15] mb-4">
+        A program, not a report.
+      </h2>
+      <p class="text-black/60 leading-relaxed max-w-2xl mb-12">
+        Every RareLabs patient is unique. Options for each patient are below. Clear communication, a dedicated point of contact, and our commitment to patients and families come standard.
+      </p>
+      <div class="grid gap-8 lg:grid-cols-5">
+        <div class="lg:col-span-3 grid gap-4 sm:grid-cols-2">
+          {patientAssets.map(asset => (
+            <div class="rounded-[12px] bg-white border border-black/6 p-5 flex items-start gap-3">
+              <div class="mt-0.5 h-5 w-5 rounded-full border border-coral/40 flex items-center justify-center shrink-0">
+                <svg class="h-3 w-3 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" /></svg>
+              </div>
+              <p class="text-sm text-black/70 leading-relaxed">{asset}</p>
+            </div>
+          ))}
+        </div>
+        <div class="lg:col-span-2">
+          <div class="rounded-[24px] bg-ink text-white p-8 sticky top-24">
+            <img src="/images/imgHighAngleFemaleResearcherLaboratoryWithVaccineBottle1.jpg" alt="Lab work" class="rounded-[16px] w-full aspect-[4/3] object-cover mb-6" />
+            <div class="flex items-center gap-2 mb-4">
+              <div class="h-5 w-5 rounded-full border border-coral/40 flex items-center justify-center">
+                <svg class="h-3 w-3 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" /></svg>
+              </div>
+              <span class="text-xs font-medium tracking-[1.6px] uppercase text-coral">Program Snapshot</span>
+            </div>
+            <div class="space-y-4">
+              <div>
+                <p class="text-xs text-white/40 tracking-wider uppercase">Timeline</p>
+                <p class="text-lg font-medium">Approximately 12–15 months</p>
+              </div>
+              <div>
+                <p class="text-xs text-white/40 tracking-wider uppercase">First Step</p>
+                <p class="text-lg font-medium">Start with a conversation</p>
+              </div>
+              <p class="text-sm text-white/50 leading-relaxed">
+                When a patient or family reaches out, we begin by understanding the case, reviewing what is already known, and outlining the most sensible next step.
+              </p>
+              <a href="#contact" class="block w-full rounded-[12px] bg-coral px-6 py-3 text-sm font-medium text-white text-center transition-opacity hover:opacity-90">
+                REQUEST AN ASSESSMENT →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- For Partners -->
+  <section id="partners" class="bg-ink text-white py-24 lg:py-32">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-16 lg:grid-cols-2 items-start">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">For Partners</span>
+          </div>
+          <h2 class="text-[40px] lg:text-5xl font-medium tracking-[-0.96px] leading-[1.15] mb-6">
+            The rare disease lab that biopharma turns to when the science gets hard.
+          </h2>
+          <p class="text-white/70 leading-relaxed">
+            We can generate new treatments and IP for your genetic disease of choice fast and efficiently. Because time is life.
+          </p>
+        </div>
+        <div class="rounded-[24px] bg-white/5 border border-white/10 p-8">
+          <div class="space-y-4 mb-8">
+            {partnerOfferings.map(item => (
+              <div class="flex items-start gap-3 pb-4 border-b border-white/10 last:border-0">
+                <div class="mt-0.5 h-5 w-5 rounded-full border border-coral/40 flex items-center justify-center shrink-0">
+                  <svg class="h-3 w-3 text-coral" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5" /></svg>
+                </div>
+                <p class="text-white/70 leading-relaxed">{item}</p>
+              </div>
+            ))}
+          </div>
+          <p class="text-white/50 text-sm leading-relaxed mb-6">
+            If you're building a program in a rare or ultra-rare indication and need a partner who can move with urgency, we should talk.
+          </p>
+          <a href="#contact" class="inline-block rounded-[12px] bg-coral px-8 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90">
+            PARTNER WITH US →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why It Matters -->
+  <section id="knowledge" class="bg-cream py-24 lg:py-32">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-16 lg:grid-cols-2 items-center">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">Why It Matters</span>
+          </div>
+          <h2 class="text-[40px] lg:text-5xl font-medium tracking-[-0.96px] leading-[1.15] mb-6">
+            Every day matters.
+          </h2>
+          <p class="text-black/70 leading-relaxed mb-4">
+            For patients and families living with a rare disease, waiting is never neutral. Disease progresses. Childhoods pass. Adult lives narrow. We exist so <em>"there's nothing we can do"</em> is never treated as the end of the conversation.
+          </p>
+          <p class="text-black/60 leading-relaxed mb-8">
+            You don't have to wait. Let's start building the right path for your treatment.
+          </p>
+          <div class="flex items-center gap-4 flex-wrap">
+            <a href="#contact" class="rounded-[12px] bg-coral px-8 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90">
+              START A PROGRAM →
+            </a>
+            <a href="mailto:hope@alpharose.com" class="rounded-[12px] border border-black/10 px-8 py-3.5 text-sm font-medium text-ink transition-colors hover:bg-black/5">
+              EMAIL RARELABS
+            </a>
+          </div>
+        </div>
+        <div class="rounded-[24px] bg-white border border-black/6 p-10 text-center">
+          <p class="text-2xl font-medium text-coral mb-2">RareLabs</p>
+          <p class="text-xs text-black/30 mb-8">A DIVISION OF ALPHAROSE THERAPEUTICS</p>
+          <p class="text-lg font-medium text-ink leading-relaxed mb-4">
+            Patient-first. Plainly scientific. Honest about what the science can support.
+          </p>
+          <p class="text-black/50 leading-relaxed">
+            When there is no treatment, we build the science needed to create one — rigorously, in parallel, and with the urgency patients and families deserve.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="bg-ink text-white py-24 lg:py-32">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-16 lg:grid-cols-2 items-start">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="w-8 h-px bg-coral"></span>
+            <span class="text-sm font-medium tracking-[1.6px] uppercase text-coral">Contact</span>
+          </div>
+          <h2 class="text-[40px] lg:text-5xl font-medium tracking-[-0.96px] leading-[1.15] mb-6">
+            Start the conversation.
+          </h2>
+          <p class="text-white/70 leading-relaxed mb-10">
+            Whether you are a patient, family, physician-scientist, foundation, or biopharma partner, RareLabs can begin with a focused conversation about rare disease treatment development, clinical trial readiness, compassionate use strategy, and patient access decisions.
+          </p>
+          <div class="rounded-[16px] bg-white/5 border border-white/10 p-8">
+            <p class="text-xs font-medium tracking-[1.6px] uppercase text-coral mb-2">Direct Contact Path</p>
+            <p class="text-lg font-medium mb-4">Email hope@alpharose.com to start the conversation.</p>
+            <p class="text-sm text-white/50 leading-relaxed mb-6">
+              For the most direct handoff, contact RareLabs at hope@alpharose.com. If you prefer to stay on the site, you can also use the secure intake form and the request will still be captured for follow-up.
+            </p>
+            <div class="flex items-center gap-4 flex-wrap">
+              <a href="mailto:hope@alpharose.com" class="rounded-[12px] border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10">
+                Email hope@alpharose.com →
+              </a>
+              <a href="#knowledge" class="rounded-[12px] border border-white/20 px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-white/10">
+                View RareLabs knowledge →
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-[24px] bg-cream text-ink p-8">
+          <form class="space-y-6">
+            <div class="grid gap-6 sm:grid-cols-2">
+              <div>
+                <label class="block text-sm font-medium mb-2">Name</label>
+                <input type="text" placeholder="Your name" class="w-full rounded-[12px] border border-black/10 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coral/30" />
+              </div>
+              <div>
+                <label class="block text-sm font-medium mb-2">Email</label>
+                <input type="email" placeholder="you@example.com" class="w-full rounded-[12px] border border-black/10 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coral/30" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Conversation type</label>
+              <select class="w-full rounded-[12px] border border-black/10 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coral/30">
+                <option>Family program inquiry</option>
+                <option>Physician-scientist inquiry</option>
+                <option>Foundation / advocacy group</option>
+                <option>Biopharma partnership</option>
+                <option>General question</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Message</label>
+              <textarea rows="5" placeholder="Tell us about the patient, the diagnosis status, or the program you're exploring." class="w-full rounded-[12px] border border-black/10 bg-white px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-coral/30 resize-none"></textarea>
+            </div>
+            <p class="text-xs text-black/40">
+              Prefer email first? Write directly to hope@alpharose.com. If you would rather stay on the site, this intake form still captures the request for RareLabs follow up.
+            </p>
+            <button type="submit" class="rounded-[12px] bg-coral px-8 py-3.5 text-sm font-medium text-white transition-opacity hover:opacity-90">
+              SUBMIT ON-SITE REQUEST →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-ink border-t border-white/10 text-white py-16">
+    <div class="mx-auto max-w-[1320px] px-6">
+      <div class="grid gap-12 lg:grid-cols-3">
+        <div>
+          <p class="text-sm font-medium tracking-[1.6px] uppercase text-white/60 mb-4">RareLabs</p>
+          <p class="text-sm text-white/40 leading-relaxed">
+            RareLabs is a division of AlphaRose Therapeutics. The public site exists to help patients, families, physicians, foundations, advocacy groups, and collaborators understand the RareLabs scientific process, discover the knowledge resource, and start a conversation quickly.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {footerLinks.slice(0, 4).map(link => (
+            <a href={link.href} class="text-sm text-white/50 hover:text-white transition-colors">{link.label}</a>
+          ))}
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {footerLinks.slice(4).map(link => (
+            <a href={link.href} class="text-sm text-white/50 hover:text-white transition-colors">{link.label}</a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</Layout>
